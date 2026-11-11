@@ -51,7 +51,8 @@ function render(info, body, posts) {
   const prose = el('div', { class: 'prose' });
   prose.innerHTML = html; // parse()가 원문을 이스케이프해 만든 HTML
 
-  root.replaceChildren(
+  // 목차·이전/다음 글이 없으면 null이 오므로 빼고 넣는다 (그대로 넣으면 "null" 글자가 찍힌다)
+  root.replaceChildren(...[
     el('header', { class: 'post-header' },
       el('h1', { class: 'post-title', text: title }),
       el('p', { class: 'post-meta' },
@@ -61,7 +62,8 @@ function render(info, body, posts) {
     toc(headings),
     prose,
     postNav(info.slug, posts),
-    backLink());
+    backLink(),
+  ].filter(Boolean));
 
   // 본문이 비동기로 그려졌으므로 주소의 #앵커 위치로 직접 이동한다
   if (location.hash) {

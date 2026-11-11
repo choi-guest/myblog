@@ -11,7 +11,20 @@ const RE = {
   quote: /^ {0,3}>/,
   list: /^( *)([-*+]|\d{1,9}[.)])(?:( +)(.*))?$/,
   tableSep: /^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/,
+  // 한 줄 전체가 @[제목](주소) 이면 이 블로그 안의 앱을 글 속에 끼워 넣는다
+  embed: /^ {0,3}@\[([^\]]*)\]\(([^)\s]+)\)\s*$/,
 };
+
+// 끼워 넣을 수 있는 주소: 이 블로그의 apps/(앱이름)/ 과 sudoku/ 만 허용한다
+const EMBED_SRC = /^(?:apps\/[a-z0-9-]+|sudoku)\/(?:index\.html)?$/;
+
+function embed(title, src) {
+  if (!EMBED_SRC.test(src)) return `<p>${escapeHtml(`@[${title}](${src})`)}</p>`;
+  const url = src.endsWith('/') ? `${src}index.html` : src;
+  const name = escapeHtml(title || '웹앱');
+  return `<figure class="embed"><iframe src="${url}" title="${name}" loading="lazy"></iframe>` +
+    `<figcaption><a href="${url}" target="_blank" rel="noopener">${name} 새 창에서 크게 열기 ↗</a></figcaption></figure>`;
+}
 
 const ESCAPABLE = /\\([\\`*_{}[\]()#+\-.!~|>])/g;
 const TOKEN = /\u0000(\d+)\u0000/g;
@@ -70,6 +83,12 @@ function parseBlocks(lines, ctx) {
       continue;
     }
 
+    if ((m = line.match(RE.embed))) {
+      out.push(embed(m[1], m[2]));
+      i++;
+      continue;
+    }
+
     if (RE.hr.test(line)) {
       out.push('<hr>');
       i++;
@@ -111,7 +130,7 @@ function startsBlock(lines, i) {
   const line = lines[i];
   const m = line.match(RE.list);
   if (m && m[4] && (!/^\d/.test(m[2]) || parseInt(m[2], 10) === 1)) return true;
-  return RE.fence.test(line) || RE.heading.test(line) || RE.hr.test(line) || RE.quote.test(line) || isTableStart(lines, i);
+  return RE.embed.test(line) || RE.fence.test(line) || RE.heading.test(line) || RE.hr.test(line) || RE.quote.test(line) || isTableStart(lines, i);
 }
 
 function isFenceClose(line, fence) {
