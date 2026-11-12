@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "포모도로 타이머",
+  "short_name": "포모도로",
+  "description": "10·20·30·50분 집중과 휴식을 번갈아 재는 타이머",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF6CC",
+  "theme_color": "#FFF6CC",
+  "icons": [
+    { "src": "preview.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>포모도로 타이머</title>
+  <meta name="description" content="10·20·30·50분 집중과 휴식을 번갈아 재고, 다른 창 위에 띄워 두거나 바탕화면 앱으로 설치할 수 있는 타이머">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFF6CC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1A0F" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="포모도로">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="preview.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // 화면이 깜빡이지 않도록 저장된 테마를 먼저 적용한다
+    (function () {
+      try {
+        const t = localStorage.getItem('pomodoro:theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        // 저장소를 쓸 수 없음
+      }
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1 class="app-title">포모도로 타이머</h1>
+      <nav class="header-actions" aria-label="앱 메뉴">
+        <a class="btn btn-secondary btn-small" href="../../index.html">블로그로</a>
+        <button type="button" id="settings-btn" class="btn btn-secondary btn-icon" aria-label="설정 열기" aria-haspopup="dialog">
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="timer-section" aria-labelledby="timer-heading">
+        <h2 id="timer-heading" class="visually-hidden">타이머</h2>
+        <div class="phase-row">
+          <p id="phase-badge" class="badge" data-phase="focus">
+            <span id="phase-icon" aria-hidden="true">●</span>
+            <span id="phase-text">집중</span>
+          </p>
+          <p id="cycle-text" class="cycle">이번 주기 0/4</p>
+        </div>
+
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle id="ring-progress" class="ring-progress" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"></circle>
+          </svg>
+          <div class="ring-center">
+            <div id="time" class="time" role="timer" aria-live="off" aria-label="집중 남은 시간 30분">30:00</div>
+            <p id="status-text" class="status">대기 중</p>
+          </div>
+        </div>
+
+        <p id="notice" class="notice" hidden></p>
+
+        <div class="controls">
+          <button type="button" id="toggle-btn" class="btn btn-primary btn-main">
+            <span id="toggle-icon" aria-hidden="true">▶</span>
+            <span id="toggle-text">시작</span>
+          </button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">초기화</button>
+          <button type="button" id="skip-btn" class="btn btn-secondary">건너뛰기</button>
+        </div>
+      </section>
+
+      <section class="focus-section" aria-labelledby="focus-legend">
+        <fieldset class="focus-options">
+          <legend id="focus-legend">집중 시간</legend>
+          <div class="option-row">
+            <label class="option"><input type="radio" name="focus" value="10"><span>10분</span></label>
+            <label class="option"><input type="radio" name="focus" value="20"><span>20분</span></label>
+            <label class="option"><input type="radio" name="focus" value="30" checked><span>30분</span></label>
+            <label class="option"><input type="radio" name="focus" value="50"><span>50분</span></label>
+            <label class="option option-custom"><input type="radio" name="focus" value="custom" id="focus-custom" aria-controls="custom-panel"><span id="custom-label">기타</span></label>
+          </div>
+          <div id="custom-panel" class="custom-panel" hidden>
+            <label for="custom-input">기타 집중 시간(분, 1~120)</label>
+            <div class="custom-row">
+              <input id="custom-input" type="number" inputmode="numeric" min="1" max="120" step="1" aria-describedby="custom-error">
+              <button type="button" id="custom-apply" class="btn btn-secondary">적용</button>
+              <p id="custom-error" class="error" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+        <p id="break-summary" class="summary">휴식: 짧은 5분 · 긴 15분</p>
+        <p id="pending-note" class="pending" hidden></p>
+      </section>
+
+      <section class="today-section" aria-labelledby="today-heading">
+        <h2 id="today-heading" class="section-title">오늘 기록</h2>
+        <p class="today">
+          <span id="today-text">오늘 완료한 집중 0회</span>
+          <span id="today-dots" class="dots" aria-hidden="true"></span>
+        </p>
+      </section>
+
+      <section class="extra-section" aria-labelledby="extra-heading">
+        <h2 id="extra-heading" class="visually-hidden">추가 기능</h2>
+        <div class="extra-row">
+          <button type="button" id="pip-btn" class="btn btn-secondary">
+            <span aria-hidden="true">⧉</span>
+            <span id="pip-text">항상 위에 띄우기</span>
+          </button>
+          <button type="button" id="install-btn" class="btn btn-secondary" hidden>
+            <span aria-hidden="true">⬇</span>
+            <span>앱으로 설치</span>
+          </button>
+        </div>
+        <p id="pip-note" class="note" hidden>
+          <span id="pip-note-text"></span>
+          <a id="pip-newwin" href="./" target="_blank" rel="noopener" hidden>새 창에서 열기</a>
+        </p>
+        <div id="ios-hint" class="ios-hint" hidden>
+          <p>공유 → 홈 화면에 추가로 설치할 수 있어요</p>
+          <button type="button" id="ios-hint-close" class="btn btn-secondary btn-icon" aria-label="설치 안내 닫기">
+            <span aria-hidden="true">✕</span>
+          </button>
+        </div>
+      </section>
+
+      <div id="live" class="visually-hidden" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="app-footer">
+      <p>단축키: 스페이스 시작/일시정지 · R 초기화 · S 건너뛰기 · 1~4 집중 시간 · 5 기타</p>
+    </footer>
+  </div>
+
+  <dialog id="settings-dialog" class="settings" aria-labelledby="settings-title">
+    <form id="settings-form" novalidate>
+      <h2 id="settings-title">설정</h2>
+
+      <fieldset class="field-group">
+        <legend>휴식 시간</legend>
+        <label class="check"><input type="radio" name="breakMode" value="auto"> 집중 시간에 맞춤(기본)</label>
+        <label class="check"><input type="radio" name="breakMode" value="custom"> 직접 정하기</label>
+        <div class="field">
+          <label for="short-input">짧은 휴식(분, 1~30)</label>
+          <input id="short-input" name="short" type="number" inputmode="numeric" min="1" max="30" step="1" aria-describedby="short-error">
+          <p id="short-error" class="error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="long-input">긴 휴식(분, 5~60)</label>
+          <input id="long-input" name="long" type="number" inputmode="numeric" min="5" max="60" step="1" aria-describedby="long-error">
+          <p id="long-error" class="error" hidden></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend>진행</legend>
+        <div class="field">
+          <label for="interval-input">긴 휴식 주기(회, 2~8)</label>
+          <input id="interval-input" name="interval" type="number" inputmode="numeric" min="2" max="8" step="1" aria-describedby="interval-error">
+          <p id="interval-error" class="error" hidden></p>
+        </div>
+        <label class="check"><input type="checkbox" id="autostart-input"> 다음 단계 자동 시작</label>
+        <div id="wakelock-field" hidden>
+          <label class="check"><input type="checkbox" id="wakelock-input"> 화면 켜두기(진행 중에 화면이 꺼지지 않게)</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend>소리와 알림</legend>
+        <label class="check"><input type="checkbox" id="sound-input"> 소리</label>
+        <div class="field field-inline">
+          <label for="volume-input">소리 크기</label>
+          <select id="volume-input">
+            <option value="low">작게</option>
+            <option value="normal">보통</option>
+            <option value="high">크게</option>
+          </select>
+          <button type="button" id="preview-sound-btn" class="btn btn-secondary btn-small">소리 미리 듣기</button>
+        </div>
+        <label class="check"><input type="checkbox" id="notify-input" aria-describedby="notify-note"> 브라우저 알림</label>
+        <p id="notify-note" class="note" hidden></p>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend>화면</legend>
+        <div class="field field-inline">
+          <label for="theme-input">테마</label>
+          <select id="theme-input">
+            <option value="system">시스템</option>
+            <option value="light">라이트</option>
+            <option value="dark">다크</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <div class="field-group">
+        <button type="button" id="restart-cycle-btn" class="btn btn-secondary">주기 처음으로</button>
+      </div>
+
+      <details class="help">
+        <summary>도움말: 설치와 항상 위 창</summary>
+        <ul>
+          <li>크롬·엣지에서 [앱으로 설치] 또는 주소창 오른쪽 설치 아이콘을 누르면 독립된 창으로 열리고 윈도우 시작 메뉴에 등록돼요. 메뉴로도 할 수 있어요: 크롬은 ⋮ → 전송, 저장, 공유 → 페이지를 앱으로 설치, 엣지는 … → 앱 → 이 사이트를 앱으로 설치.</li>
+          <li>바탕화면 바로가기는 chrome://apps 또는 edge://apps에서 앱을 오른쪽 클릭 → 바로가기 만들기로 만들어요.</li>
+          <li>설치한 앱 창도 혼자서는 항상 위에 있지 않아요. [항상 위에 띄우기]를 누르면 다른 프로그램 위에 작은 창이 떠요(윈도우·맥의 크롬·엣지 116 이상).</li>
+          <li>메인 탭을 닫거나 새로고침하면 항상 위 창도 함께 닫혀요.</li>
+          <li>아이폰은 사파리 공유 버튼 → 홈 화면에 추가로 설치해요. 아이폰에서는 화면 켜두기를 켜고 쓰세요. 화면이 잠기거나 다른 앱으로 가면 끝 소리와 알림이 나지 않아요(다시 열면 남은 시간은 정확히 맞춰져요).</li>
+          <li>아이폰 무음 스위치가 켜져 있으면 소리가 나지 않을 수 있어요.</li>
+        </ul>
+      </details>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancel-btn" class="btn btn-secondary">취소</button>
+        <button type="submit" class="btn btn-primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
