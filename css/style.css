@@ -862,9 +862,9 @@ body.nature-bg .site-footer {
   backdrop-filter: blur(8px);
 }
 
-/* 글 본문은 반투명 종이 위에 올려 어떤 사진에서도 읽히게 한다 */
-body.nature-bg .post {
-  margin: 32px 0 48px;
+/* 본문 영역(목록·글 모두)은 반투명 종이 위에 올려 어떤 사진에서도 읽히게 한다 */
+body.nature-bg main {
+  margin: 32px auto 48px;
   padding: 28px 22px 32px;
   border-radius: 18px;
   background: rgba(255, 253, 248, 0.88);
@@ -876,6 +876,7 @@ body.nature-bg .post {
 
 /* 제목은 입체감 있게: 진한 남색 + 밝은 윤곽 + 그림자 */
 body.nature-bg .post-title,
+body.nature-bg .page-title,
 body.nature-bg .prose h2 {
   color: #0b2e6b;
   text-shadow:
@@ -899,20 +900,21 @@ body.nature-bg .post-meta,
 body.nature-bg .bg-credit { color: #4a5560; }
 
 .bg-credit {
-  margin-top: 28px;
+  margin: 6px 0 0;
   font-size: 0.8rem;
 }
 
 @media (min-width: 768px) {
-  body.nature-bg .post { padding: 40px 44px 44px; }
+  body.nature-bg main { padding: 40px 44px 44px; }
 }
 
 /* 다크 모드: 종이를 어둡게, 글자는 밝게 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body.nature-bg .site-header,
   :root:not([data-theme="light"]) body.nature-bg .site-footer { background: rgba(15, 17, 21, 0.78); }
-  :root:not([data-theme="light"]) body.nature-bg .post { background: rgba(18, 22, 20, 0.86); color: #e9ece8; }
+  :root:not([data-theme="light"]) body.nature-bg main { background: rgba(18, 22, 20, 0.86); color: #e9ece8; }
   :root:not([data-theme="light"]) body.nature-bg .post-title,
+  :root:not([data-theme="light"]) body.nature-bg .page-title,
   :root:not([data-theme="light"]) body.nature-bg .prose h2 { color: #f3f6ff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.6); }
   :root:not([data-theme="light"]) body.nature-bg .prose h3 { color: #9fd8bd; }
   :root:not([data-theme="light"]) body.nature-bg .prose blockquote { color: #f1f5ef; background: rgba(159, 216, 189, 0.12); border-left-color: #9fd8bd; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
@@ -921,8 +923,9 @@ body.nature-bg .bg-credit { color: #4a5560; }
 }
 :root[data-theme="dark"] body.nature-bg .site-header,
 :root[data-theme="dark"] body.nature-bg .site-footer { background: rgba(15, 17, 21, 0.78); }
-:root[data-theme="dark"] body.nature-bg .post { background: rgba(18, 22, 20, 0.86); color: #e9ece8; }
+:root[data-theme="dark"] body.nature-bg main { background: rgba(18, 22, 20, 0.86); color: #e9ece8; }
 :root[data-theme="dark"] body.nature-bg .post-title,
+:root[data-theme="dark"] body.nature-bg .page-title,
 :root[data-theme="dark"] body.nature-bg .prose h2 { color: #f3f6ff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.6); }
 :root[data-theme="dark"] body.nature-bg .prose h3 { color: #9fd8bd; }
 :root[data-theme="dark"] body.nature-bg .prose blockquote { color: #f1f5ef; background: rgba(159, 216, 189, 0.12); border-left-color: #9fd8bd; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }

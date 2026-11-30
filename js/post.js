@@ -1,6 +1,6 @@
 import { parse } from './markdown.js';
 import { splitFrontmatter } from './frontmatter.js';
-import { loadManifest, formatDate, toTags, postHref, el, tagList, notice } from './common.js';
+import { loadManifest, formatDate, toTags, postHref, el, tagList, notice, applyBackground } from './common.js';
 
 const root = document.querySelector('[data-post]');
 const siteTitle = document.title;
@@ -41,25 +41,9 @@ function postNav(slug, posts) {
     newer ? link(newer, '다음 글 →', 'next') : null);
 }
 
-// 프론트매터의 background(위키미디어 공용 https 주소)를 자연 배경으로 깐다.
-const BG_ALLOWED = /^https:\/\/(upload|commons)\.wikimedia\.org\/[^\s"'()\\]+$/;
-
-function applyBackground(info) {
-  const url = String(info.background || '');
-  if (!BG_ALLOWED.test(url)) return null;
-  document.body.classList.add('nature-bg');
-  document.body.style.setProperty('--nature-image', `url("${url}")`);
-  const credit = String(info.background_credit || '').trim();
-  if (!credit) return null;
-  const source = String(info.background_source || '');
-  return el('p', { class: 'bg-credit' },
-    el('span', { text: '배경 사진: ' }),
-    BG_ALLOWED.test(source) ? el('a', { href: source, text: credit, rel: 'noopener', target: '_blank' }) : el('span', { text: credit }));
-}
-
 function render(info, body, posts) {
   const title = info.title || info.slug;
-  const bgCredit = applyBackground(info);
+  applyBackground(info); // 글에 background가 있으면 그것, 없으면 블로그 전체 배경
   const { html, headings } = parse(body);
 
   document.title = `${title} · ${siteTitle}`;
@@ -80,7 +64,7 @@ function render(info, body, posts) {
     prose,
     postNav(info.slug, posts),
     backLink(),
-    bgCredit,
+
   ].filter(Boolean));
 
   // 본문이 비동기로 그려졌으므로 주소의 #앵커 위치로 직접 이동한다

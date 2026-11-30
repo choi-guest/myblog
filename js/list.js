@@ -1,4 +1,6 @@
-import { loadManifest, formatDate, toTags, tagHref, postHref, el, tagList, notice } from './common.js';
+import { loadManifest, formatDate, toTags, tagHref, postHref, el, tagList, notice, applyBackground } from './common.js';
+
+applyBackground();
 
 const filterEl = document.querySelector('[data-tag-filter]');
 const listEl = document.querySelector('[data-post-list]');

@@ -52,3 +52,32 @@ export function notice(message, ...extra) {
   }
   return box;
 }
+
+// ---------- 자연 배경 ----------
+// 블로그 전체 배경은 posts/background.json, 글마다 다르게 하려면 프론트매터 background로 덮어쓴다.
+const BG_ALLOWED = /^https:\/\/(upload|commons)\.wikimedia\.org\/[^\s"'()\\]+$/;
+
+export async function applyBackground(override = {}) {
+  let bg = { url: override.background, credit: override.background_credit, source: override.background_source };
+  if (!BG_ALLOWED.test(String(bg.url || ''))) {
+    try {
+      const res = await fetch('posts/background.json', { cache: 'no-cache' });
+      bg = res.ok ? await res.json() : {};
+    } catch {
+      bg = {};
+    }
+  }
+  const url = String(bg.url || '');
+  if (!BG_ALLOWED.test(url)) return;
+  document.body.classList.add('nature-bg');
+  document.body.style.setProperty('--nature-image', `url("${url}")`);
+
+  const credit = String(bg.credit || '').trim();
+  const footer = document.querySelector('.site-footer .container');
+  if (!credit || !footer) return;
+  footer.querySelector('.bg-credit')?.remove();
+  const source = String(bg.source || '');
+  footer.append(el('p', { class: 'bg-credit' },
+    el('span', { text: '배경 사진: ' }),
+    BG_ALLOWED.test(source) ? el('a', { href: source, text: credit, rel: 'noopener', target: '_blank' }) : el('span', { text: credit })));
+}
