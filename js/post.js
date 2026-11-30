@@ -1,6 +1,6 @@
 import { parse } from './markdown.js';
 import { splitFrontmatter } from './frontmatter.js';
-import { loadManifest, formatDate, toTags, postHref, el, tagList, notice, applyBackground } from './common.js';
+import { loadManifest, formatDate, toTags, postHref, el, tagList, notice, applyBackground } from './common.js?v=20261130c';
 
 const root = document.querySelector('[data-post]');
 const siteTitle = document.title;

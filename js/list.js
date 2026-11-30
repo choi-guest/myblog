@@ -1,4 +1,4 @@
-import { loadManifest, formatDate, toTags, tagHref, postHref, el, tagList, notice, applyBackground } from './common.js';
+import { loadManifest, formatDate, toTags, tagHref, postHref, el, tagList, notice, applyBackground } from './common.js?v=20261130c';
 
 applyBackground();
 
