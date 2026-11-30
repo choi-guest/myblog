@@ -4,7 +4,9 @@ export async function loadManifest() {
   const res = await fetch('posts/index.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error(`posts/index.json을 불러오지 못했습니다 (HTTP ${res.status})`);
   const posts = await res.json();
-  return posts.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  // order가 있는 글은 그 순서대로 먼저, 나머지는 최신순
+  const rank = (post) => (Number.isFinite(post.order) ? post.order : Infinity);
+  return posts.slice().sort((a, b) => (rank(a) - rank(b)) || String(b.date).localeCompare(String(a.date)));
 }
 
 // "2026-10-27" → "2026년 10월 27일". Date로 파싱하면 시간대에 따라 하루가 밀릴 수 있어 직접 나눈다.
