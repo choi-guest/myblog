@@ -837,3 +837,94 @@ a {
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
 }
+
+/* ========== 자연 배경 (프론트매터 background가 있는 글) ========== */
+
+body.nature-bg {
+  background-color: #1d2a22;
+  background-image:
+    linear-gradient(rgba(10, 20, 15, 0.35), rgba(10, 20, 15, 0.55)),
+    var(--nature-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* 아이폰 사파리는 fixed 배경을 지원하지 않아 스크롤에 따라 움직이게 둔다 */
+@supports (-webkit-touch-callout: none) {
+  body.nature-bg { background-attachment: scroll; }
+}
+
+body.nature-bg .site-header,
+body.nature-bg .site-footer {
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* 글 본문은 반투명 종이 위에 올려 어떤 사진에서도 읽히게 한다 */
+body.nature-bg .post {
+  margin: 32px 0 48px;
+  padding: 28px 22px 32px;
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.88);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+  color: #1f2328;
+}
+
+/* 제목은 입체감 있게: 진한 남색 + 밝은 윤곽 + 그림자 */
+body.nature-bg .post-title,
+body.nature-bg .prose h2 {
+  color: #0b2e6b;
+  text-shadow:
+    0 1px 0 #ffffff,
+    0 2px 0 rgba(255, 255, 255, 0.6),
+    0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+body.nature-bg .prose h3 { color: #1b4d3e; }
+
+body.nature-bg .prose blockquote {
+  border-left: 4px solid #2f7d5b;
+  background: rgba(47, 125, 91, 0.1);
+  color: #14231b;
+  font-size: 1.12rem;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+body.nature-bg .post-meta,
+body.nature-bg .bg-credit { color: #4a5560; }
+
+.bg-credit {
+  margin-top: 28px;
+  font-size: 0.8rem;
+}
+
+@media (min-width: 768px) {
+  body.nature-bg .post { padding: 40px 44px 44px; }
+}
+
+/* 다크 모드: 종이를 어둡게, 글자는 밝게 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.nature-bg .site-header,
+  :root:not([data-theme="light"]) body.nature-bg .site-footer { background: rgba(15, 17, 21, 0.78); }
+  :root:not([data-theme="light"]) body.nature-bg .post { background: rgba(18, 22, 20, 0.86); color: #e9ece8; }
+  :root:not([data-theme="light"]) body.nature-bg .post-title,
+  :root:not([data-theme="light"]) body.nature-bg .prose h2 { color: #f3f6ff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.6); }
+  :root:not([data-theme="light"]) body.nature-bg .prose h3 { color: #9fd8bd; }
+  :root:not([data-theme="light"]) body.nature-bg .prose blockquote { color: #f1f5ef; background: rgba(159, 216, 189, 0.12); border-left-color: #9fd8bd; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+  :root:not([data-theme="light"]) body.nature-bg .post-meta,
+  :root:not([data-theme="light"]) body.nature-bg .bg-credit { color: #b9c2bc; }
+}
+:root[data-theme="dark"] body.nature-bg .site-header,
+:root[data-theme="dark"] body.nature-bg .site-footer { background: rgba(15, 17, 21, 0.78); }
+:root[data-theme="dark"] body.nature-bg .post { background: rgba(18, 22, 20, 0.86); color: #e9ece8; }
+:root[data-theme="dark"] body.nature-bg .post-title,
+:root[data-theme="dark"] body.nature-bg .prose h2 { color: #f3f6ff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.6); }
+:root[data-theme="dark"] body.nature-bg .prose h3 { color: #9fd8bd; }
+:root[data-theme="dark"] body.nature-bg .prose blockquote { color: #f1f5ef; background: rgba(159, 216, 189, 0.12); border-left-color: #9fd8bd; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+:root[data-theme="dark"] body.nature-bg .post-meta,
+:root[data-theme="dark"] body.nature-bg .bg-credit { color: #b9c2bc; }

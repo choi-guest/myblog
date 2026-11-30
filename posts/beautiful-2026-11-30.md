@@ -3,6 +3,9 @@ title: 아름다운글 2026. 11. 30.
 date: 2026-11-30
 tags: [아름다운글]
 description: 윤동주 「서시」와 공자 『논어』의 첫 문장.
+background: https://commons.wikimedia.org/wiki/Special:FilePath/Traunsee_in_autumn.jpg?width=1920
+background_credit: Simon Matzinger, 「Traunsee in autumn」(오스트리아 트라운제 호수의 가을, CC0)
+background_source: https://commons.wikimedia.org/wiki/File:Traunsee_in_autumn.jpg
 ---
 
 [초이의 아름다운글](post.html?slug=beautiful-writing)에 모으는 오늘의 글 두 편입니다.
