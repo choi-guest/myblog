@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "초이의 아름다운글 · 오늘",
+  "short_name": "아름다운글",
+  "description": "매일 바뀌는 자연 배경 위에 오늘의 시 구절과 명언을 입체 글자로",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#201e1d",
+  "theme_color": "#201e1d",
+  "icons": [
+    { "src": "preview.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
