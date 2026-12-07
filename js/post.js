@@ -70,7 +70,14 @@ function render(info, body, posts) {
   // 본문이 비동기로 그려졌으므로 주소의 #앵커 위치로 직접 이동한다
   if (location.hash) {
     try {
-      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) {
+        const go = () => target.scrollIntoView();
+        go();
+        // 글꼴·이미지가 늦게 적용되면 위치가 밀리므로 다 그려진 뒤 한 번 더 맞춘다
+        document.fonts?.ready.then(go);
+        if (document.readyState !== 'complete') window.addEventListener('load', go, { once: true });
+      }
     } catch {
       // 잘못된 인코딩의 해시는 무시한다
     }
