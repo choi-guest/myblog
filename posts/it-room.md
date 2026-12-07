@@ -9,7 +9,7 @@ description: 매일 아침 받아 보는 AI 최신 뉴스와 삼성전자·SK하
 
 ## 날짜별 소식
 
-- [2026. 12. 07.(월)](post.html?slug=it-news-2026-12-07) — OpenAI·Anthropic 암호 전환 앞당겨·미 NSA AI 암호 연구 제한 검토, 솔리다임 미 낸드 공장 철회 보도와 SK하이닉스 24GB LPDDR5X 생산 중단
+- [2026. 12. 07.(월)](post.html?slug=it-news-2026-12-07) — OpenAI·Anthropic 암호 전환 앞당겨·미 NSA AI 암호 연구 제한 검토, 삼전닉스 장 초반 반등 뒤 하락 전환과 SK하이닉스 24GB LPDDR5X 생산 중단
 - [2026. 12. 04.(금)](post.html?slug=it-news-2026-12-04) — 젠슨 황 상원 청문회서 칩 중국 밀반입 공개 인정·엔비디아 Nemotron 4 Super 공개, SK하이닉스 장중 시총 1,000조 원 돌파
 - [2026. 12. 03.(목)](post.html?slug=it-news-2026-12-03) — 젠슨 황 칩 중국 유출 인정·OpenAI Dots 전 세계 Plus 확대, SK하이닉스 미·일·대만 거점과 AI R&D 센터 신설
 - [2026. 12. 02.(수)](post.html?slug=it-news-2026-12-02) — 아마존 첫 오픈웨이트 모델 Ergo·엔비디아 정부 지분 검토 보도, SK하이닉스 130만 원 회복·오하이오 착공설 부인
