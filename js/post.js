@@ -45,6 +45,7 @@ function render(info, body, posts) {
   const title = info.title || info.slug;
   applyBackground(info); // 글에 background가 있으면 그것, 없으면 블로그 전체 배경
   const { html, headings } = parse(body);
+  const hideMeta = String(info.hide_meta) === 'true'; // 머리말에 hide_meta: true가 있으면 날짜·읽기 시간·태그를 숨긴다
 
   document.title = `${title} · ${siteTitle}`;
   if (info.description) document.querySelector('meta[name="description"]')?.setAttribute('content', info.description);
@@ -56,10 +57,10 @@ function render(info, body, posts) {
   root.replaceChildren(...[
     el('header', { class: 'post-header' },
       el('h1', { class: 'post-title', text: title }),
-      el('p', { class: 'post-meta' },
+      hideMeta ? null : el('p', { class: 'post-meta' },
         info.date ? el('time', { datetime: info.date, text: formatDate(info.date) }) : null,
         el('span', { text: `${readingMinutes(body)}분 읽기` })),
-      tagList(toTags(info.tags))),
+      hideMeta ? null : tagList(toTags(info.tags))),
     toc(headings),
     prose,
     postNav(info.slug, posts),

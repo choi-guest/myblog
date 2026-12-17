@@ -2,6 +2,7 @@
 title: 초이의 IT소식방
 date: 2026-11-30
 tags: [IT]
+hide_meta: true
 description: 매일 아침 받아 보는 삼성전자·SK하이닉스 소식과 시초가 전망 주가 브리핑을 날짜별로 모아 두는 곳.
 ---
 
