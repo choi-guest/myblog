@@ -6,6 +6,18 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["serve.mjs", "8000"],
       "port": 8000
+    },
+    {
+      "name": "blog-8001",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["serve.mjs", "8001"],
+      "port": 8001
+    },
+    {
+      "name": "invitation",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/초이/Desktop/invitation/serve.mjs", "8002"],
+      "port": 8002
     }
   ]
 }
